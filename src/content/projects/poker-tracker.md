@@ -30,7 +30,7 @@ Games can be shared between phones. The host starts a room, everyone else joins 
 
 - **A pure rules engine.** The poker rules are a TypeScript engine with no UI or database code, and a lint rule keeps it that way. That makes the hardest logic easy to test on its own.
 - **An event log, not saved state.** Every game is stored as a log of events, and the current state is rebuilt by replaying them. Undo and editing past hands come almost for free.
-- **Supabase for shared games.** Postgres with row-level security, rate limits and live updates gave me multiplayer rooms without running my own server.
+- **Supabase for shared games.** Postgres with row-level security, rate limits and live updates gave me multiplayer rooms without running my own server. A daily GitHub Actions ping keeps the free project from pausing, and the same project now also hosts [The Recipe Board](/projects/the-recipe-board/).
 
 ## How I tested it
 
@@ -38,5 +38,4 @@ The engine is covered by unit tests plus property tests that play thousands of r
 
 ## What I'd do next
 
-The app is complete and working, and I'm still adding enhancements.
-<!-- TODO: name the next one or two specific enhancements here. -->
+The app is complete and working. Next I'm polishing it from real game nights, adding an optional chip value so chip-only games can settle into payments, and building an admin page to clean up old rooms. Longer term, I'd like to support public online games, where the server deals real cards and checks every bet.
