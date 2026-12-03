@@ -1,6 +1,6 @@
 ---
 title: Chicago Events
-summary: What can I do in Chicago in the next 30 days? A daily pipeline pulls events from four sources, merges duplicates and hides anything that's over, and a mobile-first site lets you filter what's left.
+summary: What can I do in Chicago in the next 60 days? A daily pipeline pulls events from ten sources, merges duplicates and hides anything that's over, and a mobile-first site lets you filter, save and share.
 status: in-progress
 date: 2026-11-01
 tech: [Python, Next.js, TypeScript, PostgreSQL, Supabase, GitHub Actions, Vercel]
@@ -14,13 +14,15 @@ featured: true
 
 ## Problem
 
-Finding things to do in Chicago means checking a handful of sites that each list only part of what's on, often with the same event posted twice and old events left up. I wanted one place that answers a simple question: what can I do in the next month?
+Finding things to do in Chicago means checking a handful of sites that each list only part of what's on, often with the same event posted twice and old events left up. I wanted one place that answers a simple question: what can I do in the next two months?
 
 ## What I built
 
-Every morning a pipeline pulls upcoming events from Ticketmaster, Eventbrite, the Chicago Public Library and Choose Chicago. It cleans them into one shared format, merges the same event when it shows up on more than one site, sorts everything into 12 categories, and works out the neighborhood from each event's location. Events that have ended, or that drop off their source, are hidden automatically.
+Every morning a pipeline pulls upcoming events from ten sources: Ticketmaster, Eventbrite, the Chicago Public Library, Choose Chicago, the Chicago Park District, Lincoln Park Zoo, the Chicago History Museum, the DuSable Black History Museum, the Chicago Cultural Alliance and DePaul. It cleans them into one shared format, merges the same event when it shows up on more than one site, sorts everything into 12 categories (with a free AI guess for events the rules can't place), and works out the neighborhood from each event's location. Events that have ended, or that drop off their source, are hidden automatically.
 
 The website shows one day at a time with a day strip and a month calendar, and you can filter by date range, category, price, time of day, neighborhood or keyword. Every filter lives in the URL, so any view can be bookmarked or shared, and the filters work even without JavaScript.
+
+With Google or email sign-in you can save events, set default filters, and build lists to send to friends. A Chicago Classics section covers about 150 long-running local spots, from Italian beef stands to old taverns, each with its own page and a daily spotlight. The site also has a dark theme that follows your device.
 
 ## Key decisions & trade-offs
 
@@ -36,4 +38,4 @@ Parser tests run against saved responses from each source, and every push typech
 
 ## What I'd do next
 
-I'm finishing email sign-in so people can save events and set default filters, then adding more sources, starting with the Chicago Park District.
+Next I'm testing it on my phone with real data, adding more sources, starting with Loyola, and drawing an architecture diagram for this page.
