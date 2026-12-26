@@ -8,6 +8,9 @@
   # TODO: add real numbers where marked: team size, query time before/after,
   # Lighthouse score before/after. Don't publish the bracketed placeholders.
   bullets:
+    - Led a 3-month build of a scholarship and grant application portal (React, Python, PostgreSQL, S3) that replaces an email-and-PDF process, managing changing requirements with the business owner and mentoring a developer.
+    - Mapped and delivered the portal's end-to-end workflow with role-based access, covering e-signatures, screening, applications returned for missing items, board voting, and automated decision letters.
+    - Integrated a Claude-based AI service that checks applications against a rubric, flags uncertain criteria, and gives the board a pass/fail recommendation. The board makes every final decision.
     - Led development of OrgChartBuilder, a HubSpot integration built with Java, React, PostgreSQL, and OAuth, coordinating a small engineering team and supporting 60+ customer installations. Built its CRM data sync, contact mapping, and a custom React diagram editor with drag-and-drop and hierarchical rendering.
     - Designed and optimized PostgreSQL data models for complex organizational hierarchies, improving query efficiency and reliability across customer deployments.
     - Earned the Microsoft PL-900 certification within weeks to lead a client's move to Power Platform. Replaced their fully manual request intake with a Power Apps system, Power Automate approval workflows, and Power BI reporting while requirements kept changing, then ran a 6-week training program for ~10 internal and client staff so the client's team could take over at handoff.
