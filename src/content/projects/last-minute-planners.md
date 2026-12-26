@@ -26,7 +26,7 @@ With Google or email sign-in you can save events, set default filters, and share
 
 ## Key decisions & trade-offs
 
-The pipeline is Python, run on a daily GitHub Actions schedule. Each source is a small fetcher that returns the same event model, so adding a source never touches the database or the website. Each city has its own config file, and a new WordPress or library site only needs a few lines of config. Fetchers use the JSON feeds the sites' own pages load rather than scraping HTML, wait between requests, and follow each site's robots.txt and terms. I skipped a source whose terms forbid scraping.
+The pipeline is Python, run on a daily GitHub Actions schedule. Each source is a small fetcher that returns the same event model, so adding a source never touches the database or the website. Each city has its own config file, and a new WordPress or library site only needs a few lines of config. Most fetchers use public APIs or JSON feeds, and only read a site's event pages when there's no feed to use. They wait between requests and follow each site's robots.txt and terms. I skipped a source whose terms forbid scraping.
 
 Duplicates are matched on title, start time (within 30 minutes) and venue, using each city's local dates so evening shows don't split across days. They're hidden, never deleted, and recomputed every run, so a wrong match fixes itself when the rules improve. Neighborhoods come from a point-in-polygon check against official boundaries where a city has them, like Chicago's 77 community areas, in plain Python with no extra database extension.
 
